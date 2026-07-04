@@ -1,0 +1,139 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:#f5f5f5;
+}
+
+/* Header */
+header{
+    background:#ff6b00;
+    color:white;
+    padding:18px 50px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+header h1{
+    font-size:32px;
+}
+
+header a{
+    color:white;
+    text-decoration:none;
+    font-size:18px;
+    font-weight:bold;
+}
+
+/* Heading */
+.menu-title{
+    text-align:center;
+    margin:35px 0 30px;
+}
+
+.menu-title h1{
+    font-size:38px;
+    color:#333;
+}
+
+/* Cards Grid */
+.menu-container{
+    width:90%;
+    margin:auto;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:30px;
+    padding-bottom:40px;
+}
+
+.available{
+    color:#28a745;
+    font-weight:bold;
+}
+
+.not-available{
+    color:#dc3545;
+    font-weight:bold;
+}
+/* Card */
+.menu-card{
+    background:white;
+    border-radius:12px;
+    overflow:hidden;
+    box-shadow:0 5px 15px rgba(0,0,0,.15);
+    transition:.3s;
+}
+
+.menu-card:hover{
+    transform:translateY(-5px);
+}
+
+.food-image{
+    width:100%;
+    height:200px;
+    object-fit:cover;
+}
+
+/* Details */
+.menu-details{
+    padding:18px;
+}
+
+.menu-details h2{
+    font-size:28px;
+    margin-bottom:10px;
+}
+
+.menu-details p{
+    margin:8px 0;
+    color:#555;
+    font-size:17px;
+}
+
+.price{
+    color:#ff6b00;
+    font-size:28px;
+    font-weight:bold;
+}
+
+/* Quantity + Button */
+.cart-form{
+    display:flex;
+    gap:10px;
+    margin-top:15px;
+}
+
+.cart-form input[type=number]{
+    width:70px;
+    padding:10px;
+    border:1px solid #ccc;
+    border-radius:6px;
+    text-align:center;
+}
+
+.cart-form button{
+    flex:1;
+    background:#ff6b00;
+    color:white;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+    font-size:16px;
+    font-weight:bold;
+}
+
+.cart-form button:hover{
+    background:#e65c00;
+}
+
+/* Footer */
+footer{
+    text-align:center;
+    padding:20px;
+    color:#555;
+}

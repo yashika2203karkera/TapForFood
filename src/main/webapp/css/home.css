@@ -1,0 +1,79 @@
+body{
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:#f5f5f5;
+}
+
+header{
+    background:#ff6600;
+    color:white;
+    padding:20px 40px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+header a{
+    color:white;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+.welcome{
+    width:90%;
+    margin:25px auto 10px;
+}
+
+.welcome h2{
+    font-size:32px;
+    color:#333;
+    font-weight:700;
+}
+
+.restaurant-container{
+    width:90%;
+    margin:30px auto;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+    gap:30px;
+}
+
+.restaurant-card{
+    background:white;
+    border-radius:12px;
+    overflow:hidden;
+    box-shadow:0 5px 15px rgba(0,0,0,.15);
+}
+
+.restaurant-card img{
+    width:100%;
+    height:180px;
+    object-fit:cover;
+    display:block;
+}
+
+.restaurant-details{
+    padding:20px;
+}
+
+.restaurant-details h2{
+    margin:0 0 10px;
+}
+
+.restaurant-details p{
+    margin:8px 0;
+}
+
+.restaurant-details button{
+    margin-top:15px;
+    padding:10px 20px;
+    background:#ff6600;
+    color:white;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+}
+
+.restaurant-details button:hover{
+    background:#e65c00;
+}
