@@ -10,6 +10,8 @@ public class Restaurant {
     private String imageUrl;
     private double rating;
     private boolean active;
+    private double averageRating;
+    private int reviewCount;
 
     public Restaurant() {
     }
@@ -90,5 +92,20 @@ public class Restaurant {
 
     public void setActive(boolean active) {
         this.active = active;
+    }
+    public double getAverageRating() {
+        return averageRating;
+    }
+
+    public void setAverageRating(double averageRating) {
+        this.averageRating = averageRating;
+    }
+
+    public int getReviewCount() {
+        return reviewCount;
+    }
+
+    public void setReviewCount(int reviewCount) {
+        this.reviewCount = reviewCount;
     }
 }

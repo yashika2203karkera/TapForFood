@@ -1,4 +1,6 @@
 package com.Tapforfood.controller;
+import com.Tapforfood.dao.CartDAO;
+import com.Tapforfood.daoimpl.CartDAOImpl;
 
 import java.io.IOException;
 
@@ -17,10 +19,15 @@ public class CheckoutServlet extends HttpServlet {
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
 
-        int userId = Integer.parseInt(request.getParameter("userId"));
+    	int userId = Integer.parseInt(request.getParameter("userId"));
 
-        request.setAttribute("userId", userId);
+    	CartDAO cartDAO = new CartDAOImpl();
 
-        request.getRequestDispatcher("checkout.jsp").forward(request, response);
+    	double total = cartDAO.getCartTotal(userId);
+
+    	request.setAttribute("userId", userId);
+    	request.setAttribute("total", total);
+
+    	request.getRequestDispatcher("checkout.jsp").forward(request, response);
     }
 }

@@ -131,6 +131,83 @@ header a{
     background:#e65c00;
 }
 
+.menu-container{
+    width:90%;
+    margin:40px auto;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+    gap:30px;
+}
+
+.menu-card{
+    background:#fff;
+    border-radius:18px;
+    overflow:hidden;
+    box-shadow:0 8px 25px rgba(0,0,0,.12);
+    transition:.3s;
+}
+
+.menu-card:hover{
+    transform:translateY(-6px);
+}
+
+.food-image{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+    display:block;
+}
+
+.menu-details{
+    padding:22px;
+}
+
+.menu-details h2{
+    font-size:30px;
+    margin-bottom:10px;
+}
+
+.menu-details p{
+    color:#555;
+    margin-bottom:12px;
+}
+
+.price{
+    color:#ff6200;
+    font-size:34px;
+    font-weight:bold;
+    margin-bottom:15px;
+}
+
+.cart-form{
+    display:flex;
+    gap:12px;
+    margin-top:15px;
+}
+.cart-form input[type="number"]{
+    width:70px;
+    height:45px;
+    border:1px solid #ddd;
+    border-radius:8px;
+    text-align:center;
+    font-size:16px;
+}
+
+.cart-form button{
+    flex:1;
+    background:#ff6200;
+    color:#fff;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    font-size:17px;
+    font-weight:600;
+}
+
+.cart-form button:hover{
+    background:#e65a00;
+}
+
 /* Footer */
 footer{
     text-align:center;

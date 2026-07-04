@@ -8,6 +8,7 @@ public class CartItem {
     private String itemName;
     private int quantity;
     private double price;
+    private int menuItemId;
 
     public CartItem() {
     }
@@ -65,5 +66,12 @@ public class CartItem {
 
     public void setPrice(double price) {
         this.price = price;
+    }
+    public int getMenuItemId() {
+        return menuItemId;
+    }
+
+    public void setMenuItemId(int menuItemId) {
+        this.menuItemId = menuItemId;
     }
 }

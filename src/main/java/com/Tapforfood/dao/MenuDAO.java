@@ -6,9 +6,18 @@ import com.Tapforfood.model.Menu;
 
 public interface MenuDAO {
 
-    List<Menu> getMenuByRestaurantId(int restaurantId);
+    List<Menu> getMenuByRestaurant(int restaurantId);
 
     Menu getMenuById(int menuItemId);
+
+    int getMenuCount();
+
+    List<Menu> getAllMenuItems();
+
+    boolean addMenu(Menu menu);
+
+    boolean updateMenu(Menu menu);
     
+    boolean deleteMenu(int menuItemId);
 
 }

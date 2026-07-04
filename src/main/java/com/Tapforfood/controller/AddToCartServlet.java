@@ -1,5 +1,6 @@
 package com.Tapforfood.controller;
-
+import jakarta.servlet.http.HttpSession;
+import com.Tapforfood.model.User;
 import java.io.IOException;
 
 import com.Tapforfood.dao.CartDAO;
@@ -22,14 +23,23 @@ public class AddToCartServlet extends HttpServlet {
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
 
-        int userId = Integer.parseInt(request.getParameter("userId"));
+    	HttpSession session = request.getSession(false);
+
+    	if (session == null || session.getAttribute("loggedInUser") == null) {
+    	    response.sendRedirect("login.jsp");
+    	    return;
+    	}
+
+    	User user = (User) session.getAttribute("loggedInUser");
+
+    	int userId = user.getUserId();
         int menuItemId = Integer.parseInt(request.getParameter("menuItemId"));
         int quantity = Integer.parseInt(request.getParameter("quantity"));
 
         boolean status = cartDAO.addToCart(userId, menuItemId, quantity);
 
         if (status) {
-            response.sendRedirect("CartServlet?userId=" + userId);
+        	response.sendRedirect("CartServlet");
         } else {
             response.sendRedirect("menu.jsp?error=1");
         }

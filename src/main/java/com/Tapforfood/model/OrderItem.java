@@ -7,6 +7,7 @@ public class OrderItem {
     private int menuItemId;
     private int quantity;
     private double priceAtPurchase;
+    private String itemName;
 
     public OrderItem() {
     }
@@ -59,5 +60,12 @@ public class OrderItem {
 
     public void setPriceAtPurchase(double priceAtPurchase) {
         this.priceAtPurchase = priceAtPurchase;
+    }
+    public String getItemName() {
+        return itemName;
+    }
+
+    public void setItemName(String itemName) {
+        this.itemName = itemName;
     }
 }

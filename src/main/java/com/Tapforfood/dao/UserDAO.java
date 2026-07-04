@@ -1,6 +1,7 @@
 
 package com.Tapforfood.dao;
-
+import java.util.ArrayList;
+import java.util.List;
 import com.Tapforfood.model.User;
 
 public interface UserDAO {
@@ -11,4 +12,11 @@ public interface UserDAO {
 
     User getUserById(int userId);
 
-}
+    public int getUserCount();
+    
+    List<User> getAllUsers();
+    
+    boolean deleteUser(int userId);
+
+    List<User> searchUsers(String keyword);
+    }

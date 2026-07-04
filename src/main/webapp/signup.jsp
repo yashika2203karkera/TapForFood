@@ -56,11 +56,10 @@
     </p>
 
 </div>
+
   <footer>
 
-
 © 2026 TapForFood | Java Web Project
-
 
 </footer>
 

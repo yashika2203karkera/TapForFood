@@ -36,12 +36,12 @@ List<Menu> menuList = (List<Menu>) request.getAttribute("menuList");
 <%
 if(menuList != null){
 
-for(Menu menu : menuList){
+    for(Menu menu : menuList){
 %>
 
 <div class="menu-card">
 
-    <img src="<%=menu.getImageUrl()%>"
+    <img src="<%=request.getContextPath()%>/<%=menu.getImageUrl()%>"
          alt="<%=menu.getName()%>"
          class="food-image">
 
@@ -96,9 +96,9 @@ for(Menu menu : menuList){
             <button type="button"
                     disabled
                     style="background:#999;
+                           color:white;
                            cursor:not-allowed;
-                           width:100%;
-                           color:white;">
+                           width:100%;">
                 Out of Stock
             </button>
 
@@ -111,7 +111,7 @@ for(Menu menu : menuList){
 </div>
 
 <%
-}
+    }
 }
 %>
 

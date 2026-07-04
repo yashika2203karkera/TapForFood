@@ -47,6 +47,31 @@ public class OrderDAOImpl implements OrderDAO {
 
         return -1;
     }
+    
+    @Override
+    public int getOrderCount() {
+
+        int count = 0;
+
+        String sql = "SELECT COUNT(*) FROM orders";
+
+        try (
+                Connection con = DBConnection.getConnection();
+                PreparedStatement ps = con.prepareStatement(sql);
+                ResultSet rs = ps.executeQuery();
+        ) {
+
+            if (rs.next()) {
+                count = rs.getInt(1);
+            }
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+
+        return count;
+    }
+    
 
     @Override
     public List<Order> getOrdersByUser(int userId) {
@@ -77,6 +102,12 @@ public class OrderDAOImpl implements OrderDAO {
                 order.setPaymentStatus(rs.getString("payment_status"));
                 order.setOrderStatus(rs.getString("order_status"));
 
+                System.out.println(
+                	    "Order ID: " + rs.getInt("order_id") +
+                	    " | DB Total: " + rs.getDouble("total_amount") +
+                	    " | Object Total: " + order.getTotalAmount()
+                	);
+                
                 orderList.add(order);
             }
 
@@ -86,7 +117,78 @@ public class OrderDAOImpl implements OrderDAO {
 
         return orderList;
     }
+    
+    @Override
+    public List<Order> getRecentOrders() {
 
+        List<Order> orders = new ArrayList<>();
+
+        String sql = "SELECT * FROM orders ORDER BY order_id DESC LIMIT 5";
+
+        try (
+            Connection con = DBConnection.getConnection();
+            PreparedStatement ps = con.prepareStatement(sql);
+            ResultSet rs = ps.executeQuery();
+        ) {
+
+            while (rs.next()) {
+
+                Order order = new Order();
+
+                order.setOrderId(rs.getInt("order_id"));
+                order.setUserId(rs.getInt("user_id"));
+                order.setRestaurantId(rs.getInt("restaurant_id"));
+                order.setTotalAmount(rs.getDouble("total_amount"));
+                order.setPaymentMethod(rs.getString("payment_method"));
+                order.setPaymentStatus(rs.getString("payment_status"));
+                order.setOrderStatus(rs.getString("order_status"));
+                order.setDeliveryAddress(rs.getString("delivery_address"));
+
+                orders.add(order);
+            }
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+
+        return orders;
+    }
+
+    @Override
+    public List<Order> getAllOrders() {
+
+        List<Order> orders = new ArrayList<>();
+
+        String sql = "SELECT * FROM orders ORDER BY order_id DESC";
+
+        try (
+            Connection con = DBConnection.getConnection();
+            PreparedStatement ps = con.prepareStatement(sql);
+            ResultSet rs = ps.executeQuery();
+        ) {
+
+            while (rs.next()) {
+
+                Order order = new Order();
+
+                order.setOrderId(rs.getInt("order_id"));
+                order.setUserId(rs.getInt("user_id"));
+                order.setRestaurantId(rs.getInt("restaurant_id"));
+                order.setTotalAmount(rs.getDouble("total_amount"));
+                order.setPaymentMethod(rs.getString("payment_method"));
+                order.setPaymentStatus(rs.getString("payment_status"));
+                order.setOrderStatus(rs.getString("order_status"));
+                order.setDeliveryAddress(rs.getString("delivery_address"));
+
+                orders.add(order);
+            }
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+
+        return orders;
+    }
     @Override
     public Order getOrderById(int orderId) {
 
@@ -95,15 +197,15 @@ public class OrderDAOImpl implements OrderDAO {
         String sql = "SELECT * FROM orders WHERE order_id=?";
 
         try (
-                Connection con = DBConnection.getConnection();
-                PreparedStatement ps = con.prepareStatement(sql);
+            Connection con = DBConnection.getConnection();
+            PreparedStatement ps = con.prepareStatement(sql);
         ) {
 
             ps.setInt(1, orderId);
 
             ResultSet rs = ps.executeQuery();
 
-            if (rs.next()) {
+            if(rs.next()){
 
                 order = new Order();
 
@@ -111,16 +213,38 @@ public class OrderDAOImpl implements OrderDAO {
                 order.setUserId(rs.getInt("user_id"));
                 order.setRestaurantId(rs.getInt("restaurant_id"));
                 order.setTotalAmount(rs.getDouble("total_amount"));
-                order.setDeliveryAddress(rs.getString("delivery_address"));
                 order.setPaymentMethod(rs.getString("payment_method"));
                 order.setPaymentStatus(rs.getString("payment_status"));
                 order.setOrderStatus(rs.getString("order_status"));
+                order.setDeliveryAddress(rs.getString("delivery_address"));
             }
 
-        } catch (Exception e) {
+        } catch(Exception e){
             e.printStackTrace();
         }
 
         return order;
     }
+    @Override
+    public boolean updateOrderStatus(int orderId, String status) {
+
+        String sql = "UPDATE orders SET order_status=? WHERE order_id=?";
+
+        try (
+                Connection con = DBConnection.getConnection();
+                PreparedStatement ps = con.prepareStatement(sql);
+        ) {
+
+            ps.setString(1, status);
+            ps.setInt(2, orderId);
+
+            return ps.executeUpdate() > 0;
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+
+        return false;
+    }
+   
 }

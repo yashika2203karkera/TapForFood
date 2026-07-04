@@ -3,6 +3,7 @@
 
 <%@ page import="java.util.List"%>
 <%@ page import="com.Tapforfood.model.CartItem"%>
+<%@ page import="com.Tapforfood.model.User"%>
 
 <%
 List<CartItem> cartItems =
@@ -13,6 +14,8 @@ Double total = (Double) request.getAttribute("total");
 if(total == null){
     total = 0.0;
 }
+User user = (User) session.getAttribute("loggedInUser");
+int userId = user.getUserId();
 %>
 
 <!DOCTYPE html>
@@ -69,8 +72,8 @@ for(CartItem item : cartItems){
                    value="<%=item.getCartItemId()%>">
 
             <input type="hidden"
-                   name="userId"
-                   value="1">
+       name="userId"
+       value="<%= ((com.Tapforfood.model.User)session.getAttribute("loggedInUser")).getUserId() %>">
 
             <input type="number"
                    name="quantity"
@@ -103,8 +106,8 @@ for(CartItem item : cartItems){
                    value="<%=item.getCartItemId()%>">
 
             <input type="hidden"
-                   name="userId"
-                   value="1">
+       name="userId"
+       value="<%= ((com.Tapforfood.model.User)session.getAttribute("loggedInUser")).getUserId() %>">
 
             <button type="submit" class="remove-btn">
                 Remove
@@ -136,7 +139,7 @@ for(CartItem item : cartItems){
 
     <input type="hidden"
            name="userId"
-           value="1">
+           value="<%= ((com.Tapforfood.model.User)session.getAttribute("loggedInUser")).getUserId() %>">
 
     <button class="checkout-btn" type="submit">
         Proceed To Checkout

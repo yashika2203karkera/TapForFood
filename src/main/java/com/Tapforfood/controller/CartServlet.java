@@ -1,5 +1,6 @@
 package com.Tapforfood.controller;
-
+import jakarta.servlet.http.HttpSession;
+import com.Tapforfood.model.User;
 import java.io.IOException;
 import java.util.List;
 
@@ -24,7 +25,16 @@ public class CartServlet extends HttpServlet {
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
 
-        int userId = Integer.parseInt(request.getParameter("userId"));
+        HttpSession session = request.getSession(false);
+
+        if (session == null || session.getAttribute("loggedInUser") == null) {
+            response.sendRedirect("login.jsp");
+            return;
+        }
+
+        User user = (User) session.getAttribute("loggedInUser");
+
+        int userId = user.getUserId();
 
         List<CartItem> cartItems = cartDAO.getCartItems(userId);
 

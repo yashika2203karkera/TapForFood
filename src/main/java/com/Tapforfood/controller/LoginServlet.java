@@ -33,13 +33,18 @@ public class LoginServlet extends HttpServlet {
 
             HttpSession session = request.getSession();
 
-            // Store complete user object
             session.setAttribute("loggedInUser", user);
-
-            // Store username separately
             session.setAttribute("username", user.getFullName());
 
-            response.sendRedirect("RestaurantServlet");
+            if ("ADMIN".equalsIgnoreCase(user.getRole())) {
+
+                response.sendRedirect("AdminDashboardServlet");
+
+            } else {
+
+                response.sendRedirect("RestaurantServlet");
+
+            }
 
         } else {
 

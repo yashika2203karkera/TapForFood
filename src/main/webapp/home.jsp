@@ -45,8 +45,8 @@ if(restaurantList != null){
 
 <div class="restaurant-card">
 
-    <img src="<%=restaurant.getImageUrl()%>"
-         alt="<%=restaurant.getName()%>">
+<img src="images/<%=restaurant.getImageUrl()%>"
+     alt="<%=restaurant.getName()%>">
 
     <div class="restaurant-details">
 
@@ -55,8 +55,11 @@ if(restaurantList != null){
         <p><b>Cuisine :</b>
    <%=restaurant.getCuisineType()%></p>
 
-<p><b>Rating :</b>
-   ⭐ <%=restaurant.getRating()%></p>
+<p>
+    <b>Rating :</b>
+    ⭐ <%= String.format("%.1f", restaurant.getAverageRating()) %>
+    (<%= restaurant.getReviewCount() %> Reviews)
+</p>
 
 <p><b>Address :</b>
    <%=restaurant.getAddress()%></p>

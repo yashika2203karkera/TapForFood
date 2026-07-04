@@ -1,8 +1,17 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8"
     pageEncoding="UTF-8"%>
 
+<%@ page import="com.Tapforfood.model.User" %>
+
 <%
-int userId = Integer.parseInt(request.getAttribute("userId").toString());
+User user = (User) session.getAttribute("loggedInUser");
+
+if(user == null){
+    response.sendRedirect("login.jsp");
+    return;
+}
+
+int userId = user.getUserId();
 %>
 
 <!DOCTYPE html>
@@ -22,55 +31,47 @@ int userId = Integer.parseInt(request.getAttribute("userId").toString());
 
     <form action="OrderServlet" method="post">
 
-        <input type="hidden"
-               name="userId"
-               value="<%=userId%>">
+    <input type="hidden"
+           name="userId"
+           value="<%=userId%>">
 
-        <!-- Replace dynamically later -->
-        <input type="hidden"
-               name="restaurantId"
-               value="1">
+    <input type="hidden"
+           name="restaurantId"
+           value="1">
 
-        <!-- Replace dynamically later -->
-        <input type="hidden"
-               name="totalAmount"
-               value="0">
+    <input type="hidden" name="totalAmount"
+       value="<%= request.getAttribute("total") %>">
 
-        <label>Delivery Address</label>
+    <h3>Total Amount : ₹ <%=request.getAttribute("total")%></h3>
 
-        <textarea
-                name="deliveryAddress"
-                rows="4"
-                required></textarea>
+    <br>
 
-        <br><br>
+    <label>Delivery Address</label>
 
-        <label>Payment Method</label>
+    <textarea
+            name="deliveryAddress"
+            rows="4"
+            required></textarea>
 
-        <select name="paymentMethod">
+    <br><br>
 
-            <option value="Cash On Delivery">
-                Cash On Delivery
-            </option>
+    <label>Payment Method</label>
 
-            <option value="UPI">
-                UPI
-            </option>
+    <select name="paymentMethod">
 
-            <option value="Card">
-                Debit / Credit Card
-            </option>
+        <option value="Cash On Delivery">Cash On Delivery</option>
+        <option value="UPI">UPI</option>
+        <option value="Card">Debit / Credit Card</option>
 
-        </select>
+    </select>
 
-        <br><br>
+    <br><br>
 
-        <button type="submit">
-            Place Order
-        </button>
+    <button type="submit">
+        Place Order
+    </button>
 
-
-    </form>
+</form>
 
 </div>
 

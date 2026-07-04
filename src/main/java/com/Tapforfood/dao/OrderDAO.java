@@ -10,5 +10,15 @@ public interface OrderDAO {
 
     List<Order> getOrdersByUser(int userId);
 
+
+    
+    public int getOrderCount();
+    
+    List<Order> getRecentOrders();
+    
+    List<Order> getAllOrders();
+
     Order getOrderById(int orderId);
+    
+    boolean updateOrderStatus(int orderId, String status);
 }

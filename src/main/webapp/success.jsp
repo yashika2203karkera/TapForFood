@@ -40,9 +40,19 @@
 
 <br><br>
 
-<a href="logout" class="logout-link">
+<br>
+
+<a href="MyOrdersServlet">
+    My Orders
+</a>
+
+<br><br>
+
+<a href="LogoutServlet">
     Logout
 </a>
+
+
 
 </div>
   <footer>

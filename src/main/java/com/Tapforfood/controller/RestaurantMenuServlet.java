@@ -26,7 +26,7 @@ public class RestaurantMenuServlet extends HttpServlet {
 
         int restaurantId = Integer.parseInt(request.getParameter("restaurantId"));
 
-        List<Menu> menuList = menuDAO.getMenuByRestaurantId(restaurantId);
+        List<Menu> menuList = menuDAO.getMenuByRestaurant(restaurantId);
 
         request.setAttribute("menuList", menuList);
 

@@ -1,0 +1,263 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#f4f6f9;
+}
+
+.navbar{
+
+    background:#ff6600;
+
+    color:white;
+
+    padding:18px 60px;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+}
+
+.logo{
+
+    font-size:28px;
+
+    font-weight:bold;
+
+}
+
+.nav-right{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:20px;
+
+}
+
+.logout-btn{
+
+    text-decoration:none;
+
+    background:white;
+
+    color:#ff6600;
+
+    padding:10px 20px;
+
+    border-radius:10px;
+
+    font-weight:bold;
+
+}
+
+.container{
+
+    width:90%;
+
+    margin:40px auto;
+
+}
+
+.hero{
+
+    margin-bottom:40px;
+
+}
+
+.hero h1{
+
+    font-size:45px;
+
+    color:#333;
+
+}
+
+.hero p{
+
+    margin-top:10px;
+
+    color:#666;
+
+    font-size:18px;
+
+}
+
+.stats{
+
+    display:grid;
+
+    grid-template-columns:repeat(4,1fr);
+
+    gap:25px;
+
+    margin-bottom:50px;
+
+}
+
+.stat-card{
+
+    background:white;
+
+    border-radius:20px;
+
+    padding:30px;
+
+    text-align:center;
+
+    box-shadow:0 12px 30px rgba(0,0,0,.08);
+
+    transition:.3s;
+
+}
+
+.stat-card:hover{
+
+    transform:translateY(-8px);
+
+}
+
+.stat-card i{
+
+    font-size:45px;
+
+    color:#ff6600;
+
+    margin-bottom:20px;
+
+}
+
+.stat-card h2{
+
+    color:#555;
+
+    margin-bottom:10px;
+
+}
+
+.stat-card h1{
+
+    color:#ff6600;
+
+    font-size:38px;
+
+}
+
+.section-title{
+
+    margin-bottom:25px;
+
+    color:#333;
+
+}
+
+.actions{
+
+    display:grid;
+
+    grid-template-columns:repeat(4,1fr);
+
+    gap:25px;
+
+}
+
+.action-card{
+
+    background:white;
+
+    border-radius:20px;
+
+    text-decoration:none;
+
+    color:#333;
+
+    text-align:center;
+
+    padding:35px;
+
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+
+    transition:.3s;
+
+}
+
+.action-card:hover{
+
+    background:#ff6600;
+
+    color:white;
+
+    transform:translateY(-8px);
+
+}
+
+.action-card i{
+
+    font-size:45px;
+
+    margin-bottom:15px;
+
+}
+.recent-orders{
+
+    margin-top:60px;
+
+    background:white;
+
+    padding:30px;
+
+    border-radius:20px;
+
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+
+}
+
+.recent-orders h2{
+
+    margin-bottom:20px;
+
+    color:#333;
+
+}
+
+.recent-orders table{
+
+    width:100%;
+
+    border-collapse:collapse;
+
+}
+
+.recent-orders th{
+
+    background:#ff6600;
+
+    color:white;
+
+    padding:15px;
+
+}
+
+.recent-orders td{
+
+    padding:15px;
+
+    border-bottom:1px solid #eee;
+
+    text-align:center;
+
+}
+
+.recent-orders tr:hover{
+
+    background:#fff5ef;
+
+}

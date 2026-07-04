@@ -1,0 +1,176 @@
+@charset "UTF-8";
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#f5f6fa;
+}
+
+.container{
+    width:95%;
+    margin:30px auto;
+}
+
+.page-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:30px;
+}
+
+.page-header h1{
+    font-size:48px;
+    color:#ff6600;
+}
+
+.add-btn{
+    background:#ff6600;
+    color:#fff;
+    text-decoration:none;
+    padding:14px 24px;
+    border-radius:8px;
+    font-size:20px;
+    font-weight:bold;
+    transition:.3s;
+}
+
+.add-btn:hover{
+    background:#e65c00;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    background:#fff;
+    border-radius:12px;
+    overflow:hidden;
+    box-shadow:0 8px 20px rgba(0,0,0,.12);
+}
+
+thead{
+    background:#ff6600;
+    color:#fff;
+}
+
+thead th{
+    padding:18px;
+    text-align:center;
+    font-size:18px;
+    white-space:nowrap;
+}
+
+tbody td{
+    padding:20px;
+    text-align:center;
+    border-bottom:1px solid #eee;
+    vertical-align:middle;
+}
+
+tbody tr:hover{
+    background:#fff7f2;
+}
+
+img{
+    width:120px;
+    height:90px;
+    object-fit:cover;
+    border-radius:8px;
+}
+
+
+th:nth-child(1),
+td:nth-child(1){
+    width:70px;
+}
+
+th:nth-child(2),
+td:nth-child(2){
+    width:150px;
+}
+
+th:nth-child(3),
+td:nth-child(3){
+    width:120px;
+}
+
+th:nth-child(4),
+td:nth-child(4){
+    width:220px;
+}
+
+th:nth-child(5),
+td:nth-child(5){
+    width:320px;
+}
+
+th:nth-child(6),
+td:nth-child(6){
+    width:120px;
+}
+
+th:nth-child(7),
+td:nth-child(7){
+    width:130px;
+}
+
+th:nth-child(8),
+td:nth-child(8){
+    width:220px;
+}
+
+.actions{
+    display:flex !important;
+    flex-direction:column !important;
+    align-items:center !important;
+    justify-content:center !important;
+    gap:8px !important;
+}
+
+.actions a{
+    display:inline-block;
+    width:80px;
+    text-align:center;
+}
+
+.edit-btn,
+.delete-btn{
+    display:block !important;
+    width:90px !important;
+    padding:8px 0 !important;
+    text-align:center !important;
+    text-decoration:none !important;
+    color:#fff !important;
+    border-radius:6px !important;
+    position:static !important;
+    float:none !important;
+    margin:0 !important;
+}
+
+.edit-btn{
+    background:#28a745 !important;
+}
+
+.delete-btn{
+    background:#dc3545 !important;
+}
+
+
+
+.back-btn{
+    display:inline-block;
+    margin-top:25px;
+    background:#444;
+    color:#fff;
+    text-decoration:none;
+    padding:12px 20px;
+    border-radius:8px;
+}
+
+.back-btn:hover{
+    background:#222;
+}
